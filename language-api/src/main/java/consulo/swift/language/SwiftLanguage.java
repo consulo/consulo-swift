@@ -19,9 +19,11 @@ package consulo.swift.language;
 import consulo.language.Language;
 
 public class SwiftLanguage extends Language {
+    public static final String ID = "Swift";
+
     public static final SwiftLanguage INSTANCE = new SwiftLanguage();
 
     private SwiftLanguage() {
-        super("Swift");
+        super(ID);
     }
 }

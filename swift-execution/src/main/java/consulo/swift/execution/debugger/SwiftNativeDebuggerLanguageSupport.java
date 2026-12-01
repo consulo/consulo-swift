@@ -17,7 +17,6 @@ package consulo.swift.execution.debugger;
 
 import consulo.annotation.access.RequiredReadAction;
 import consulo.annotation.component.ExtensionImpl;
-import consulo.language.Language;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
 import consulo.language.psi.PsiFileFactory;
@@ -37,8 +36,8 @@ import java.util.Collection;
 @ExtensionImpl
 public class SwiftNativeDebuggerLanguageSupport implements NativeDebuggerLanguageSupport {
     @Override
-    public Language getLanguage() {
-        return SwiftLanguage.INSTANCE;
+    public String getLanguageId() {
+        return SwiftLanguage.ID;
     }
 
     @Override
