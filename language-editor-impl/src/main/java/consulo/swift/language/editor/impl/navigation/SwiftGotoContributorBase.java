@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package consulo.swift.language.editor.impl.navigation;
 
 import consulo.application.progress.ProgressManager;
-import consulo.application.util.function.Processor;
 import consulo.content.scope.SearchScope;
 import consulo.ide.navigation.ChooseByNameContributorEx;
 import consulo.language.psi.scope.GlobalSearchScope;
@@ -32,6 +30,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * "Go to" over the Swift declaration indexes of the given kinds.
@@ -49,7 +48,7 @@ public abstract class SwiftGotoContributorBase implements ChooseByNameContributo
     }
 
     @Override
-    public void processNames(Processor<String> processor, SearchScope scope, @Nullable IdFilter filter) {
+    public void processNames(Predicate<String> processor, SearchScope scope, @Nullable IdFilter filter) {
         for (StubIndexKey<String, SwiftDeclaration> indexKey : myIndexKeys) {
             ProgressManager.checkCanceled();
             StubIndex.getInstance().processAllKeys(indexKey, processor, (GlobalSearchScope) scope, filter);
@@ -57,17 +56,17 @@ public abstract class SwiftGotoContributorBase implements ChooseByNameContributo
     }
 
     @Override
-    public void processElementsWithName(String name, Processor<NavigationItem> processor, FindSymbolParameters parameters) {
+    public void processElementsWithName(String name, Predicate<NavigationItem> processor, FindSymbolParameters parameters) {
         for (StubIndexKey<String, SwiftDeclaration> indexKey : myIndexKeys) {
             ProgressManager.checkCanceled();
             StubIndex.getInstance().processElements(
                 indexKey,
                 name,
                 parameters.getProject(),
-                (GlobalSearchScope) parameters.getSearchScope(),
+                parameters.getSearchScope(),
                 parameters.getIdFilter(),
                 SwiftDeclaration.class,
-                processor::process
+                processor
             );
         }
     }
