@@ -214,7 +214,7 @@ public class SwiftNewModuleBuilder implements NewModuleBuilder {
             }
         });
         if (entry[0] != null) {
-            FileEditorManager.getInstance(project).openFile(entry[0], true);
+            FileEditorManager.getInstance(project).openFileAsync(entry[0], true);
         }
     }
 
